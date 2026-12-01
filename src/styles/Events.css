@@ -1,0 +1,9 @@
+.event-list { list-style: none; display: grid; gap: 16px; }
+.event-card {
+  background: white; border: 1px solid var(--border-light); border-left: 4px solid var(--accent-color);
+  border-radius: 8px; padding: 16px 20px; box-shadow: var(--shadow-subtle);
+}
+.event-when { font-size: 14px; font-weight: 600; color: var(--accent-color); text-transform: uppercase; letter-spacing: 0.04em; }
+.event-title { font-size: 20px; margin: 4px 0; }
+.event-location { color: var(--text-secondary); font-size: 15px; }
+.event-description { margin-top: 8px; white-space: pre-line; }

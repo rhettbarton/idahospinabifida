@@ -1,0 +1,16 @@
+.hero-section {
+  background: linear-gradient(180deg, var(--background-secondary), var(--background-primary));
+  padding: 96px 24px 72px; text-align: center;
+}
+.hero-content { max-width: 720px; margin: 0 auto; }
+.tagline { font-size: clamp(34px, 6vw, 56px); margin-bottom: 16px; }
+.subtitle { font-size: 20px; color: var(--text-secondary); margin-bottom: 32px; }
+.cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.home-section { max-width: 1000px; width: 100%; margin: 0 auto; padding: 32px 24px; }
+.section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+.section-header a { font-weight: 500; text-decoration: none; }
+.section-header a:hover { text-decoration: underline; }
+
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.photo-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
