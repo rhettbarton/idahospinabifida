@@ -7,7 +7,6 @@ const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/resources', label: 'Resources' },
   { to: '/events', label: 'Events' },
-  { to: '/gallery', label: 'Gallery' },
   { to: '/get-involved', label: 'Get Involved' },
   { to: '/about', label: 'About' },
 ]

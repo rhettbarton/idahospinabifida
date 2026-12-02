@@ -14,7 +14,7 @@ volunteers in Google Sheets / Calendar / Drive and synced at build time.
 │   ├── config.js                          # Org name, contact, time zone
 │   ├── components/                        # Navigation, Footer, EventList, PhotoGrid
 │   ├── utils/events.js                    # Date formatting, upcoming-event filter
-│   ├── pages/                             # Home, Resources, Events, Gallery, About, Get Involved
+│   ├── pages/                             # Home, Resources, Events, About, Get Involved
 │   ├── styles/                            # Page-specific CSS
 │   └── data/                              # Generated JSON (committed as [] seeds)
 └── amplify.yml

@@ -1,6 +1,31 @@
-.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.photo-tile { border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
-.photo-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.photo-reel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.photo-tile {
+  flex: 0 0 clamp(220px, 30vw, 320px);
+  scroll-snap-align: start;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.photo-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
 .photo-tile:hover img { transform: scale(1.04); }
 
 .lightbox {
@@ -16,3 +41,7 @@
 .lightbox-close { top: 16px; right: 16px; }
 .lightbox-nav.prev { left: 16px; }
 .lightbox-nav.next { right: 16px; }
+
+@media (max-width: 640px) {
+  .photo-tile { flex-basis: 80vw; }
+}

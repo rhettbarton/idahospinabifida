@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import '../styles/Gallery.css'
+import '../styles/PhotoReel.css'
 
 function PhotoGrid({ photos }) {
   const [active, setActive] = useState(null) // index of open photo, or null
@@ -22,14 +22,14 @@ function PhotoGrid({ photos }) {
   }, [active, close, step])
 
   if (photos.length === 0) {
-    return <p className="empty-state">Photos coming soon.</p>
+    return <p className="empty-state">Photos from our community will appear here.</p>
   }
 
   const current = active !== null ? photos[active] : null
 
   return (
     <>
-      <div className="photo-grid">
+      <div className="photo-reel">
         {photos.map((p, i) => (
           <button
             key={p.id}
