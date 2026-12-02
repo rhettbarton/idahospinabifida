@@ -49,7 +49,8 @@ const THUMB_WIDTH = 480;
 async function syncResources() {
   const sheets = google.sheets({ version: "v4", auth });
   // Expects a tab named "Resources" with header row:
-  // title | description | link | category | sort_order | visible
+  // section | description | link | sort_order | visible
+  // "category" is also accepted as a legacy alias for "section".
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: SHEET_ID,
     range: "Resources!A1:Z",
@@ -59,10 +60,22 @@ async function syncResources() {
 
   const items = rows
     .map((row) => Object.fromEntries(keys.map((k, i) => [k, (row[i] ?? "").trim()])))
-    .filter((r) => r.title) // skip blank rows
+    .map((r, rowOrder) => ({
+      section: r.section || r.category,
+      description: r.description,
+      link: r.link,
+      sortOrder: r.sort_order ? Number(r.sort_order) : Number.NaN,
+      rowOrder,
+      visible: r.visible,
+    }))
+    .filter((r) => r.section && r.description && r.link)
     .filter((r) => !["false", "no", "0"].includes((r.visible ?? "").toLowerCase()))
-    .map((r) => ({ ...r, sort_order: Number(r.sort_order) || 9999 }))
-    .sort((a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title));
+    .sort((a, b) => {
+      const aOrder = Number.isFinite(a.sortOrder) ? a.sortOrder : Infinity;
+      const bOrder = Number.isFinite(b.sortOrder) ? b.sortOrder : Infinity;
+      return aOrder - bOrder || a.rowOrder - b.rowOrder;
+    })
+    .map(({ section, description, link }) => ({ section, description, link }));
 
   await fs.writeFile(path.join(DATA_DIR, "resources.json"), JSON.stringify(items, null, 2));
   console.log(`resources: ${items.length}`);

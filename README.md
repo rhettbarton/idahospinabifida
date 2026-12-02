@@ -31,6 +31,14 @@ npm run dev
 
 To pull real content locally, export the four env vars below and run `npm run sync`.
 
+The `Resources` tab uses one row per resource, with the columns `section`,
+`description`, `link`, `sort_order`, and `visible`. The section name groups
+resources on the page; `sort_order` is optional, and `visible` can be set to
+`false`, `no`, or `0` to hide a row. The older `category` column is also
+accepted in place of `section`. When the synced resources file is empty,
+`npm run dev` displays sample data from `src/data/resources.preview.json`;
+that preview data is only used in development.
+
 | Variable | Value |
 |---|---|
 | `GOOGLE_SERVICE_ACCOUNT_B64` | `base64 -w0 key.json` |
