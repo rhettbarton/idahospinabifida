@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title">
+  <title id="title">Sample director portrait placeholder</title>
+  <rect width="600" height="800" fill="#e9f2ee"/>
+  <circle cx="300" cy="310" r="155" fill="#d4e5dc"/>
+  <path d="M80 800q16-250 220-250t220 250z" fill="#1f3a4d"/>
+  <path d="M188 305q0-144 112-144t112 144v86q0 126-112 126t-112-126z" fill="#e4b18d"/>
+  <path d="M179 302q8-170 121-170 119 0 121 170-46-49-121-49t-121 49" fill="#334b55"/>
+  <path d="M260 390q40 30 80 0" fill="none" stroke="#9e6654" stroke-linecap="round" stroke-width="10"/>
+  <circle cx="255" cy="340" r="9" fill="#334b55"/>
+  <circle cx="345" cy="340" r="9" fill="#334b55"/>
+</svg>

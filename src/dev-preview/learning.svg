@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Sample learning and resources photo placeholder</title>
+  <rect width="800" height="600" fill="#eef1f7"/>
+  <circle cx="400" cy="240" r="145" fill="#dce8e7"/>
+  <path d="M175 400q110-45 225 10v125q-115-55-225-10zm450 0q-110-45-225 10v125q115-55 225-10z" fill="#fff" stroke="#1f3a4d" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M400 410v120" stroke="#2a9d8f" stroke-width="10"/>
+  <path d="M235 430h120m-120 36h105m225-36H325m115 36h105" stroke="#8dbba7" stroke-linecap="round" stroke-width="10"/>
+  <circle cx="400" cy="205" r="42" fill="#f3c779"/>
+  <path d="M330 335q6-80 70-80t70 80" fill="#2a9d8f"/>
+</svg>

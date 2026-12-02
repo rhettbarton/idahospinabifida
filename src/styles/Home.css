@@ -9,6 +9,11 @@
 .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 .home-section { max-width: 1000px; width: 100%; margin: 0 auto; padding: 32px 24px; }
+.photo-preview-note {
+  display: inline-block; margin-bottom: 16px; padding: 4px 10px;
+  border-radius: 4px; background: var(--background-secondary);
+  color: var(--text-secondary); font-size: 13px;
+}
 .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
 .section-header a { font-weight: 500; text-decoration: none; }
 .section-header a:hover { text-decoration: underline; }

@@ -43,6 +43,10 @@ When the synced events file is empty, `npm run dev` displays sample events
 with dates relative to the current day. These preview events are only used in
 development.
 
+When synced director or photo data is empty, `npm run dev` shows sample
+director profiles and SVG photo placeholders across the home gallery and page
+photo slots. These preview assets are served only by the development server.
+
 The `Directors` tab uses one row per director, with the columns `name`,
 `description`, `photo`, `sort_order`, and `visible`. The `photo` value must be
 the exact filename of an image stored directly in the configured Drive photos

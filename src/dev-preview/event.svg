@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Sample community event photo placeholder</title>
+  <rect width="800" height="600" fill="#edf3f7"/>
+  <path d="M0 430h800v170H0z" fill="#d9e8ed"/>
+  <path d="M110 100h580" stroke="#1f3a4d" stroke-width="8"/>
+  <path d="m160 104 48 82h-96zm115 0 48 82h-96zm115 0 48 82h-96zm115 0 48 82h-96zm115 0 48 82h-96z" fill="#2a9d8f"/>
+  <path d="M185 390q0-100 85-100t85 100v50H185zm265 0q0-100 85-100t85 100v50H450z" fill="#1f3a4d"/>
+  <circle cx="270" cy="245" r="45" fill="#f3c779"/>
+  <circle cx="535" cy="245" r="45" fill="#e6a783"/>
+  <rect x="310" y="410" width="180" height="24" rx="12" fill="#f3c779"/>
+  <circle cx="340" cy="452" r="14" fill="#2a9d8f"/>
+  <circle cx="460" cy="452" r="14" fill="#2a9d8f"/>
+</svg>

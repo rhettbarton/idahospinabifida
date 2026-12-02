@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Sample volunteer photo placeholder</title>
+  <rect width="800" height="600" fill="#f5f0e5"/>
+  <circle cx="400" cy="300" r="205" fill="#e6eee8"/>
+  <path d="M165 510q10-155 125-155t125 155v40H165z" fill="#2a9d8f"/>
+  <path d="M390 510q10-155 125-155t125 155v40H390z" fill="#1f3a4d"/>
+  <circle cx="290" cy="265" r="66" fill="#d49a76"/>
+  <circle cx="515" cy="265" r="66" fill="#e4b18d"/>
+  <path d="M224 255q8-95 72-95 60 0 67 95-35-36-72-36t-67 36m148 0q8-95 72-95 60 0 67 95-35-36-72-36t-67 36" fill="#334b55"/>
+  <path d="M350 390q50 55 100 0" fill="none" stroke="#f3c779" stroke-linecap="round" stroke-width="18"/>
+</svg>

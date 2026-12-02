@@ -1,10 +1,13 @@
 import React from 'react'
 import { SITE } from '../config'
 import directors from '../data/directors.json'
+import previewDirectors from '../data/directors.preview'
 import '../styles/About.css'
 
 const storyVideoUrl =
   'https://www.ktvb.com/video/news/local/outreach/sevens-hero/moms-start-spina-bifida-support-group/277-847105'
+const usingPreviewDirectors = import.meta.env.DEV && directors.length === 0
+const displayedDirectors = usingPreviewDirectors ? previewDirectors : directors
 
 function About() {
   return (
@@ -35,9 +38,12 @@ function About() {
 
       <section className="about-section">
         <h2>Meet our directors</h2>
-        {directors.length > 0 ? (
+        {usingPreviewDirectors && (
+          <p className="director-preview-note">Sample profiles for local preview</p>
+        )}
+        {displayedDirectors.length > 0 ? (
           <ul className="director-list">
-            {directors.map((director) => (
+            {displayedDirectors.map((director) => (
               <li key={director.id} className="director-card">
                 <img src={director.photo} alt={director.name} loading="lazy" />
                 <div className="director-details">
