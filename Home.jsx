@@ -1,12 +1,11 @@
 // The one place for organization details. Edit here, not in components.
 export const SITE = {
   name: 'Idaho Spina Bifida',
-  tagline: 'One sentence about what you do.',
-  location: 'Boise, Idaho',
-  email: 'hello@example.org',
-  donateUrl: '', // leave empty to hide the Donate button
+  tagline: 'Our Mission: Idaho Spina Bifida supports and educates families and individuals in Idaho who are affected by Spina Bifida. ​​',
+  email: 'idahospinabifida@gmail.com',
+  donateUrl: 'https://www.zeffy.com/en-US/donation-form/ill-be-there-for-you', // leave empty to hide the Donate button
   social: [
-    // { label: 'Facebook', href: 'https://facebook.com/yourpage' },
+     { label: 'Facebook', href: 'https://www.facebook.com/IdahoSpinaBifida/' },
   ],
   // Events are displayed in this time zone regardless of the visitor's.
   timeZone: 'America/Boise',

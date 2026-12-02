@@ -22,7 +22,7 @@ function PhotoGrid({ photos }) {
   }, [active, close, step])
 
   if (photos.length === 0) {
-    return <p className="empty-state">Photos from our community will appear here.</p>
+    return <p className="empty-state"></p>
   }
 
   const current = active !== null ? photos[active] : null

@@ -21,19 +21,12 @@ function Home() {
           <p className="subtitle">{SITE.tagline}</p>
           <div className="cta-buttons">
             <Link to="/resources" className="btn btn-primary">Find Resources</Link>
-            {SITE.donateUrl && (
-              <a href={SITE.donateUrl} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                Donate
-              </a>
-            )}
+            <Link to="/get-involved" className="btn btn-secondary">Get Involved</Link>
           </div>
         </div>
       </section>
 
       <section className="home-section">
-        <div className="section-header">
-          <h2>Photo Reel</h2>
-        </div>
         <PhotoGrid photos={recentPhotos} />
       </section>
     </div>
