@@ -1,2 +1,18 @@
-.about { max-width: 720px; }
-.about p { margin-bottom: 16px; }
+.about-section { margin-top: 28px; }
+.about-section h2 { margin-top: 0; }
+.about-section > p { max-width: 760px; margin-bottom: 16px; }
+.director-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px; list-style: none;
+}
+.director-card {
+  overflow: hidden; border: 1px solid var(--border-light); border-radius: 8px;
+  background: white; box-shadow: var(--shadow-subtle);
+}
+.director-card img {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  background: var(--background-secondary);
+}
+.director-details { padding: 16px; }
+.director-details h3 { margin-bottom: 8px; font-size: 19px; }
+.director-details p { white-space: pre-line; }

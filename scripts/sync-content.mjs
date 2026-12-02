@@ -42,9 +42,11 @@ const auth = new google.auth.GoogleAuth({
 
 const DATA_DIR = "src/data";
 const PHOTO_DIR = "public/photos";
+const DIRECTOR_DIR = "public/directors";
 const MAX_PHOTOS = 24; // most recent N photos
 const PHOTO_WIDTH = 1600; // px, max width of full image
 const THUMB_WIDTH = 480;
+const DIRECTOR_PHOTO_WIDTH = 800;
 
 async function syncResources() {
   const sheets = google.sheets({ version: "v4", auth });
@@ -107,7 +109,96 @@ async function syncEvents() {
   console.log(`events: ${events.length}`);
 }
 
-async function syncPhotos() {
+async function syncDirectors() {
+  const sheets = google.sheets({ version: "v4", auth });
+  const res = await sheets.spreadsheets.values.get({
+    spreadsheetId: SHEET_ID,
+    range: "Directors!A1:Z",
+  });
+  const [header = [], ...rows] = res.data.values ?? [];
+  const keys = header.map((h) => String(h).trim().toLowerCase().replace(/\s+/g, "_"));
+  const sheetRows = rows
+    .map((row) => Object.fromEntries(keys.map((k, i) => [k, (row[i] ?? "").trim()])))
+    .filter((row) => Object.values(row).some(Boolean))
+    .filter((row) => !["false", "no", "0"].includes((row.visible ?? "").toLowerCase()));
+  const items = sheetRows.map((row, rowOrder) => ({
+    name: row.name,
+    description: row.description,
+    photo: row.photo,
+    sortOrder: row.sort_order ? Number(row.sort_order) : Number.NaN,
+    rowOrder,
+  }));
+  const incomplete = items.find((item) => !item.name || !item.description || !item.photo);
+  if (incomplete) {
+    throw new Error("Every visible Directors row must include name, description, and photo.");
+  }
+
+  items.sort((a, b) => {
+    const aOrder = Number.isFinite(a.sortOrder) ? a.sortOrder : Infinity;
+    const bOrder = Number.isFinite(b.sortOrder) ? b.sortOrder : Infinity;
+    return aOrder - bOrder || a.rowOrder - b.rowOrder;
+  });
+
+  const drive = google.drive({ version: "v3", auth });
+  const files = [];
+  let pageToken;
+  do {
+    const page = await drive.files.list({
+      q: `'${DRIVE_FOLDER_ID}' in parents and mimeType contains 'image/' and trashed=false`,
+      fields: "nextPageToken,files(id,name,mimeType)",
+      pageSize: 1000,
+      pageToken,
+    });
+    files.push(...(page.data.files ?? []));
+    pageToken = page.data.nextPageToken;
+  } while (pageToken);
+
+  const filesByName = new Map();
+  const duplicateNames = new Set();
+  for (const file of files) {
+    if (filesByName.has(file.name)) duplicateNames.add(file.name);
+    else filesByName.set(file.name, file);
+  }
+
+  await fs.rm(DIRECTOR_DIR, { recursive: true, force: true });
+  await fs.mkdir(DIRECTOR_DIR, { recursive: true });
+
+  const directorImageIds = new Set();
+  const directors = [];
+  for (const item of items) {
+    if (duplicateNames.has(item.photo)) {
+      throw new Error(`Director photo filename is not unique in Drive: ${item.photo}`);
+    }
+    const file = filesByName.get(item.photo);
+    if (!file) {
+      throw new Error(`Director photo "${item.photo}" was not found in the Drive photos folder.`);
+    }
+
+    const res = await drive.files.get(
+      { fileId: file.id, alt: "media" },
+      { responseType: "arraybuffer" }
+    );
+    await sharp(Buffer.from(res.data))
+      .rotate()
+      .resize({ width: DIRECTOR_PHOTO_WIDTH, withoutEnlargement: true })
+      .webp({ quality: 78 })
+      .toFile(path.join(DIRECTOR_DIR, `${file.id}.webp`));
+
+    directorImageIds.add(file.id);
+    directors.push({
+      id: file.id,
+      name: item.name,
+      description: item.description,
+      photo: `/directors/${file.id}.webp`,
+    });
+  }
+
+  await fs.writeFile(path.join(DATA_DIR, "directors.json"), JSON.stringify(directors, null, 2));
+  console.log(`directors: ${directors.length}`);
+  return directorImageIds;
+}
+
+async function syncPhotos(directorImageIds) {
   const drive = google.drive({ version: "v3", auth });
 
   // Photos directly in the folder or in subfolders (one per event is fine).
@@ -129,9 +220,11 @@ async function syncPhotos() {
     q: `(${parentClause}) and mimeType contains 'image/' and trashed=false`,
     fields: "files(id,name,mimeType,createdTime,imageMediaMetadata(time),description,parents)",
     orderBy: "createdTime desc",
-    pageSize: MAX_PHOTOS,
+    pageSize: Math.min(MAX_PHOTOS + directorImageIds.size, 1000),
   });
-  const files = list.data.files ?? [];
+  const files = (list.data.files ?? [])
+    .filter((file) => !directorImageIds.has(file.id))
+    .slice(0, MAX_PHOTOS);
 
   // Rebuild the photo dir from scratch so deleted photos disappear.
   await fs.rm(PHOTO_DIR, { recursive: true, force: true });
@@ -183,5 +276,6 @@ await fs.mkdir(DATA_DIR, { recursive: true });
 // and keeps serving the last good deployment.
 await syncResources();
 await syncEvents();
-await syncPhotos();
+const directorImageIds = await syncDirectors();
+await syncPhotos(directorImageIds);
 console.log("Content sync complete.");

@@ -39,6 +39,11 @@ accepted in place of `section`. When the synced resources file is empty,
 `npm run dev` displays sample data from `src/data/resources.preview.json`;
 that preview data is only used in development.
 
+The `Directors` tab uses one row per director, with the columns `name`,
+`description`, `photo`, `sort_order`, and `visible`. The `photo` value must be
+the exact filename of an image stored directly in the configured Drive photos
+folder. Director portraits are synced separately from the homepage photo reel.
+
 | Variable | Value |
 |---|---|
 | `GOOGLE_SERVICE_ACCOUNT_B64` | `base64 -w0 key.json` |

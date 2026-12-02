@@ -1,26 +1,63 @@
 import React from 'react'
-import { PAGE_PHOTOS, SITE } from '../config'
-import PhotoPlaceholder from '../components/PhotoPlaceholder'
+import { SITE } from '../config'
+import directors from '../data/directors.json'
 import '../styles/About.css'
 
-// About text changes rarely, so it lives in code. Move it to a Sheet tab
-// later if volunteers want to edit it.
+const storyVideoUrl =
+  'https://www.ktvb.com/video/news/local/outreach/sevens-hero/moms-start-spina-bifida-support-group/277-847105'
+
 function About() {
   return (
     <div className="page about">
-      <div className={`page-photo-layout${PAGE_PHOTOS.about.src ? ' has-photo' : ''}`}>
-        <div className="page-photo-content">
-          <h1>About {SITE.name}</h1>
-          <p>Tell your story here: who you serve, what you do, and why it matters.</p>
-          <h2>Contact</h2>
-          <p>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <br />
-            {SITE.location}
-          </p>
-        </div>
-        <PhotoPlaceholder photo={PAGE_PHOTOS.about} />
-      </div>
+      <h1>About {SITE.name}</h1>
+
+      <section className="about-section">
+        <h2>Our mission</h2>
+        <p>{SITE.tagline.replace(/^Our Mission:\s*/, '')}</p>
+      </section>
+
+      <section className="about-section">
+        <h2>Independent and Idaho-focused</h2>
+        <p>
+          Idaho Spina Bifida is an independent organization focused on supporting
+          and educating Idaho families and individuals affected by spina bifida.
+        </p>
+      </section>
+
+      <section className="about-section">
+        <h2>Our story</h2>
+        <p>
+          <a href={storyVideoUrl} target="_blank" rel="noopener noreferrer">
+            Watch the KTVB story about Idaho Spina Bifida
+          </a>
+        </p>
+      </section>
+
+      <section className="about-section">
+        <h2>Meet our directors</h2>
+        {directors.length > 0 ? (
+          <ul className="director-list">
+            {directors.map((director) => (
+              <li key={director.id} className="director-card">
+                <img src={director.photo} alt={director.name} loading="lazy" />
+                <div className="director-details">
+                  <h3>{director.name}</h3>
+                  <p>{director.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty-state">Director profiles will appear here soon.</p>
+        )}
+      </section>
+
+      <section className="about-section">
+        <h2>Contact</h2>
+        <p>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </section>
     </div>
   )
 }
