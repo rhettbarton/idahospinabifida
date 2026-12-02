@@ -1,0 +1,52 @@
+.engagement-page { max-width: 1000px; }
+.engagement-header { max-width: 760px; margin-bottom: 40px; }
+.engagement-header h1 { margin-bottom: 16px; }
+.eyebrow {
+  color: var(--accent-color);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.engagement-intro { color: var(--text-secondary); font-size: 20px; }
+.sponsor-intro { margin-bottom: 16px; font-size: 18px; }
+
+.engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.engagement-card {
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  box-shadow: var(--shadow-subtle);
+  padding: 24px;
+}
+.engagement-card h2, .engagement-card h3 { margin: 0 0 12px; }
+.engagement-card p { color: var(--text-secondary); }
+.text-link { display: inline-block; margin-top: 12px; font-weight: 600; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+.sponsor-section { margin-top: 8px; }
+.sponsor-section > h2 { margin-bottom: 16px; }
+.engagement-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+  padding: 28px;
+  border-radius: 10px;
+  background: var(--background-secondary);
+}
+.engagement-cta h2 { margin: 0 0 6px; }
+.engagement-cta p { color: var(--text-secondary); }
+.engagement-back { margin-top: 24px; text-align: center; }
+
+@media (max-width: 800px) {
+  .engagement-grid { grid-template-columns: 1fr; }
+  .engagement-cta { align-items: flex-start; flex-direction: column; }
+  .engagement-intro { font-size: 18px; }
+}

@@ -21,7 +21,7 @@
 
 @media (max-width: 800px) {
   .navigation { height: auto; min-height: 80px; }
-  .main-content { padding-top: 120px; }
+  .main-content { padding-top: 132px; }
   .nav-container { flex-direction: column; padding: 10px 16px; gap: 6px; }
   .nav-links { flex-wrap: wrap; justify-content: center; gap: 2px; }
   .nav-link { padding: 6px 10px; font-size: 15px; }

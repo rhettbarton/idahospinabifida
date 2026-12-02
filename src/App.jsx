@@ -8,6 +8,7 @@ import Resources from './pages/Resources'
 import Events from './pages/Events'
 import Gallery from './pages/Gallery'
 import About from './pages/About'
+import GetInvolved from './pages/GetInvolved'
 import './App.css'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
             <Route path="/events" element={<Events />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/about" element={<About />} />
+            <Route path="/get-involved" element={<GetInvolved />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
