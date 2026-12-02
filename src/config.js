@@ -10,3 +10,22 @@ export const SITE = {
   // Events are displayed in this time zone regardless of the visitor's.
   timeZone: 'America/Boise',
 }
+
+export const PAGE_PHOTOS = {
+  about: {
+    src: '',
+    alt: 'People and families in the Idaho Spina Bifida community',
+  },
+  events: {
+    src: '',
+    alt: 'An Idaho Spina Bifida community event',
+  },
+  getInvolved: {
+    src: '',
+    alt: 'Volunteers supporting Idaho Spina Bifida',
+  },
+  resources: {
+    src: '',
+    alt: 'Resources for the Idaho Spina Bifida community',
+  },
+}
