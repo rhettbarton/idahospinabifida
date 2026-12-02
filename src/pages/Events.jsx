@@ -12,6 +12,12 @@ function Events() {
       <div className={`page-photo-layout${PAGE_PHOTOS.events.src ? ' has-photo' : ''}`}>
         <div className="page-photo-content">
           <h1>Upcoming Events</h1>
+          <p className="events-intro">
+            Our events bring people and families affected by spina bifida together for learning,
+            connection, and community. Whether it is an educational gathering, a family-friendly
+            social event, or another chance to connect, spending time together helps build
+            relationships and a stronger support network. We hope you can join us.
+          </p>
           <EventList events={upcoming(events)} />
         </div>
         <PhotoPlaceholder photo={PAGE_PHOTOS.events} />
