@@ -1,4 +1,9 @@
 .events-intro { max-width: 720px; margin: -8px 0 24px; color: var(--text-secondary); font-size: 17px; }
+.event-preview-note {
+  display: inline-block; margin: 0 0 16px; padding: 4px 10px;
+  border-radius: 4px; background: var(--background-secondary);
+  color: var(--text-secondary); font-size: 13px;
+}
 .event-list { list-style: none; display: grid; gap: 16px; }
 .event-card {
   background: white; border: 1px solid var(--border-light); border-left: 4px solid var(--accent-color);

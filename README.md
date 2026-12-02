@@ -39,6 +39,10 @@ accepted in place of `section`. When the synced resources file is empty,
 `npm run dev` displays sample data from `src/data/resources.preview.json`;
 that preview data is only used in development.
 
+When the synced events file is empty, `npm run dev` displays sample events
+with dates relative to the current day. These preview events are only used in
+development.
+
 The `Directors` tab uses one row per director, with the columns `name`,
 `description`, `photo`, `sort_order`, and `visible`. The `photo` value must be
 the exact filename of an image stored directly in the configured Drive photos

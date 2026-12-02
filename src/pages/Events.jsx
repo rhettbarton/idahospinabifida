@@ -1,10 +1,14 @@
 import React from 'react'
 import { PAGE_PHOTOS } from '../config'
 import events from '../data/events.json'
+import previewEvents from '../data/events.preview'
 import EventList from '../components/EventList'
 import PhotoPlaceholder from '../components/PhotoPlaceholder'
 import { upcoming } from '../utils/events'
 import '../styles/Events.css'
+
+const usingPreviewEvents = import.meta.env.DEV && events.length === 0
+const visibleEvents = upcoming(usingPreviewEvents ? previewEvents : events)
 
 function Events() {
   return (
@@ -18,7 +22,10 @@ function Events() {
             social event, or another chance to connect, spending time together helps build
             relationships and a stronger support network. We hope you can join us.
           </p>
-          <EventList events={upcoming(events)} />
+          {usingPreviewEvents && (
+            <p className="event-preview-note">Sample events for local preview</p>
+          )}
+          <EventList events={visibleEvents} />
         </div>
         <PhotoPlaceholder photo={PAGE_PHOTOS.events} />
       </div>
