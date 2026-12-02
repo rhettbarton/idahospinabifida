@@ -1,6 +1,6 @@
 // The one place for organization details. Edit here, not in components.
 export const SITE = {
-  name: 'Organization Name',
+  name: 'Idaho Spina Bifida',
   tagline: 'One sentence about what you do.',
   location: 'Boise, Idaho',
   email: 'hello@example.org',
