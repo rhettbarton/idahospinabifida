@@ -3,4 +3,16 @@
 .footer-content { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .footer-logo { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: white; }
 .footer-tagline { margin-top: 4px; color: #cbd5e1; max-width: 360px; }
+.footer-sponsors { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.footer-sponsors h2 { margin: 0 0 16px; color: white; font-size: 22px; }
+.footer-sponsor-preview-note { margin: -8px 0 16px; color: #cbd5e1; font-size: 13px; }
+.footer-sponsor-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 200px));
+  gap: 12px; list-style: none;
+}
+.footer-sponsor {
+  display: grid; place-items: center; min-height: 84px; padding: 10px 16px;
+  border-radius: 6px; background: white;
+}
+.footer-sponsor img { display: block; max-width: 100%; max-height: 64px; object-fit: contain; }
 .footer-bottom { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; color: #cbd5e1; }

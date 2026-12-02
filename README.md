@@ -47,6 +47,11 @@ When synced director or photo data is empty, `npm run dev` shows sample
 director profiles and SVG photo placeholders across the home gallery and page
 photo slots. These preview assets are served only by the development server.
 
+Place sponsor logo images directly inside a `Sponsors` subfolder of the
+configured Drive photos folder. File descriptions are used for alt text;
+otherwise, the filename becomes the logo label. When no sponsors are synced,
+`npm run dev` uses sample sponsor logos.
+
 The `Directors` tab uses one row per director, with the columns `name`,
 `description`, `photo`, `sort_order`, and `visible`. The `photo` value must be
 the exact filename of an image stored directly in the configured Drive photos

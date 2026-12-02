@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" role="img" aria-labelledby="title">
+  <title id="title">Sample Partner sponsor logo placeholder</title>
+  <circle cx="92" cy="90" r="52" fill="#2a9d8f"/>
+  <path d="M92 48 129 111H55z" fill="#f3c779"/>
+  <text x="165" y="82" fill="#1f3a4d" font-family="Arial, sans-serif" font-size="31" font-weight="700">SAMPLE</text>
+  <text x="165" y="119" fill="#2a9d8f" font-family="Arial, sans-serif" font-size="24" letter-spacing="3">PARTNER</text>
+</svg>

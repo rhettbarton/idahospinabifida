@@ -43,10 +43,12 @@ const auth = new google.auth.GoogleAuth({
 const DATA_DIR = "src/data";
 const PHOTO_DIR = "public/photos";
 const DIRECTOR_DIR = "public/directors";
+const SPONSOR_DIR = "public/sponsors";
 const MAX_PHOTOS = 24; // most recent N photos
 const PHOTO_WIDTH = 1600; // px, max width of full image
 const THUMB_WIDTH = 480;
 const DIRECTOR_PHOTO_WIDTH = 800;
+const SPONSOR_LOGO_WIDTH = 600;
 
 async function syncResources() {
   const sheets = google.sheets({ version: "v4", auth });
@@ -198,7 +200,68 @@ async function syncDirectors() {
   return directorImageIds;
 }
 
-async function syncPhotos(directorImageIds) {
+async function syncSponsors() {
+  const drive = google.drive({ version: "v3", auth });
+  const folders = await drive.files.list({
+    q: `'${DRIVE_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
+    fields: "files(id,name)",
+    pageSize: 100,
+  });
+  const sponsorFolder = (folders.data.files ?? []).find(
+    (folder) => folder.name.trim().toLowerCase() === "sponsors"
+  );
+
+  await fs.rm(SPONSOR_DIR, { recursive: true, force: true });
+  await fs.mkdir(SPONSOR_DIR, { recursive: true });
+
+  const sponsorImageIds = new Set();
+  const sponsors = [];
+  if (sponsorFolder) {
+    const files = [];
+    let pageToken;
+    do {
+      const page = await drive.files.list({
+        q: `'${sponsorFolder.id}' in parents and mimeType contains 'image/' and trashed=false`,
+        fields: "nextPageToken,files(id,name,description)",
+        pageSize: 1000,
+        pageToken,
+      });
+      files.push(...(page.data.files ?? []));
+      pageToken = page.data.nextPageToken;
+    } while (pageToken);
+
+    files.sort((a, b) => a.name.localeCompare(b.name));
+    for (const file of files) {
+      const res = await drive.files.get(
+        { fileId: file.id, alt: "media" },
+        { responseType: "arraybuffer" }
+      );
+      await sharp(Buffer.from(res.data))
+        .resize({
+          width: SPONSOR_LOGO_WIDTH,
+          height: 300,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 85 })
+        .toFile(path.join(SPONSOR_DIR, `${file.id}.webp`));
+
+      const name = path.basename(file.name, path.extname(file.name)).replace(/[-_]+/g, " ");
+      sponsors.push({
+        id: file.id,
+        image: `/sponsors/${file.id}.webp`,
+        alt: file.description?.trim() || `${name} logo`,
+      });
+      sponsorImageIds.add(file.id);
+    }
+  }
+
+  await fs.writeFile(path.join(DATA_DIR, "sponsors.json"), JSON.stringify(sponsors, null, 2));
+  console.log(`sponsors: ${sponsors.length}`);
+  return sponsorImageIds;
+}
+
+async function syncPhotos(excludedImageIds) {
   const drive = google.drive({ version: "v3", auth });
 
   // Photos directly in the folder or in subfolders (one per event is fine).
@@ -220,10 +283,10 @@ async function syncPhotos(directorImageIds) {
     q: `(${parentClause}) and mimeType contains 'image/' and trashed=false`,
     fields: "files(id,name,mimeType,createdTime,imageMediaMetadata(time),description,parents)",
     orderBy: "createdTime desc",
-    pageSize: Math.min(MAX_PHOTOS + directorImageIds.size, 1000),
+    pageSize: Math.min(MAX_PHOTOS + excludedImageIds.size, 1000),
   });
   const files = (list.data.files ?? [])
-    .filter((file) => !directorImageIds.has(file.id))
+    .filter((file) => !excludedImageIds.has(file.id))
     .slice(0, MAX_PHOTOS);
 
   // Rebuild the photo dir from scratch so deleted photos disappear.
@@ -277,5 +340,7 @@ await fs.mkdir(DATA_DIR, { recursive: true });
 await syncResources();
 await syncEvents();
 const directorImageIds = await syncDirectors();
-await syncPhotos(directorImageIds);
+const sponsorImageIds = await syncSponsors();
+const excludedImageIds = new Set([...directorImageIds, ...sponsorImageIds]);
+await syncPhotos(excludedImageIds);
 console.log("Content sync complete.");
