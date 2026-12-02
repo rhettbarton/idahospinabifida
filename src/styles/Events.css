@@ -1,4 +1,4 @@
-.events-intro { max-width: 720px; margin: -8px 0 24px; color: var(--text-secondary); font-size: 17px; }
+.events-intro { max-width: 720px; margin: -8px 0 0; color: var(--text-secondary); font-size: 17px; }
 .event-preview-note {
   display: inline-block; margin: 0 0 16px; padding: 4px 10px;
   border-radius: 4px; background: var(--background-secondary);

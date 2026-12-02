@@ -13,8 +13,8 @@ const visibleEvents = upcoming(usingPreviewEvents ? previewEvents : events)
 function Events() {
   return (
     <div className="page">
-      <div className={`page-photo-layout${PAGE_PHOTOS.events.src ? ' has-photo' : ''}`}>
-        <div className="page-photo-content">
+      <div className={`content-photo-intro${PAGE_PHOTOS.events.src ? ' has-photo' : ''}`}>
+        <div>
           <h1>Upcoming Events</h1>
           <p className="events-intro">
             Our events bring people and families affected by spina bifida together for learning,
@@ -25,10 +25,10 @@ function Events() {
           {usingPreviewEvents && (
             <p className="event-preview-note">Sample events for local preview</p>
           )}
-          <EventList events={visibleEvents} />
         </div>
         <PhotoPlaceholder photo={PAGE_PHOTOS.events} />
       </div>
+      <EventList events={visibleEvents} />
     </div>
   )
 }

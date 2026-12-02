@@ -20,48 +20,51 @@ function Resources() {
 
   return (
     <div className="page">
-      <div className={`page-photo-layout${PAGE_PHOTOS.resources.src ? ' has-photo' : ''}`}>
-        <div className="page-photo-content">
+      <div className={`content-photo-intro${PAGE_PHOTOS.resources.src ? ' has-photo' : ''}`}>
+        <div>
           <h1>Resources</h1>
           {usingPreviewResources && (
             <p className="resource-preview-note">Sample content for local preview</p>
           )}
-
-          {sections.length === 0 ? (
-            <p className="empty-state">Resources coming soon.</p>
-          ) : (
-            <ul className="resource-sections">
-              {sections.map(([section, items]) => (
-                <li key={section} className="resource-section">
-                  <details>
-                    <summary>
-                      <span>{section}</span>
-                      <span className="resource-count">
-                        {items.length} {items.length === 1 ? 'resource' : 'resources'}
-                      </span>
-                    </summary>
-                    <ul className="resource-list">
-                      {items.map((resource, index) => (
-                        <li key={`${resource.link}-${index}`} className="resource-item">
-                          <p>{resource.description}</p>
-                          <a
-                            href={resource.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            View resource
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="resources-intro">
+            Browse information and support for individuals and families, organized by topic.
+          </p>
         </div>
         <PhotoPlaceholder photo={PAGE_PHOTOS.resources} />
       </div>
+
+      {sections.length === 0 ? (
+        <p className="empty-state">Resources coming soon.</p>
+      ) : (
+        <ul className="resource-sections">
+          {sections.map(([section, items]) => (
+            <li key={section} className="resource-section">
+              <details>
+                <summary>
+                  <span>{section}</span>
+                  <span className="resource-count">
+                    {items.length} {items.length === 1 ? 'resource' : 'resources'}
+                  </span>
+                </summary>
+                <ul className="resource-list">
+                  {items.map((resource, index) => (
+                    <li key={`${resource.link}-${index}`} className="resource-item">
+                      <p>{resource.description}</p>
+                      <a
+                        href={resource.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View resource
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

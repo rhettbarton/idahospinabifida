@@ -1,4 +1,5 @@
 .resource-sections { list-style: none; display: grid; gap: 12px; }
+.resources-intro { max-width: 560px; margin-top: -8px; color: var(--text-secondary); font-size: 17px; }
 .resource-preview-note {
   display: inline-block; margin: -12px 0 20px; padding: 4px 10px;
   border-radius: 4px; background: var(--background-secondary);

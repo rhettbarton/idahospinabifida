@@ -1,15 +1,18 @@
-.page-photo-layout {
-  display: block;
+.content-photo-intro {
+  margin-bottom: 32px;
 }
 
-.page-photo-layout.has-photo {
+.content-photo-intro.has-photo {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
   gap: 32px;
-  align-items: start;
+  align-items: center;
 }
 
-.page-photo-content { min-width: 0; }
+.content-photo-intro > .page-photo {
+  max-width: 420px;
+  justify-self: end;
+}
 
 .page-photo {
   display: grid;
@@ -31,6 +34,7 @@
 }
 
 @media (max-width: 760px) {
-  .page-photo-layout.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .content-photo-intro.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .content-photo-intro > .page-photo { max-width: 560px; justify-self: start; }
   .page-photo { max-width: 560px; }
 }

@@ -1,5 +1,5 @@
 .engagement-page { max-width: 1000px; }
-.engagement-header { max-width: 760px; margin-bottom: 40px; }
+.engagement-header { max-width: 760px; margin-bottom: 0; }
 .engagement-header h1 { margin-bottom: 16px; }
 .eyebrow {
   color: var(--accent-color);
