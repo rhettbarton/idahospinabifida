@@ -18,7 +18,12 @@ function Navigation() {
     <nav className="navigation" aria-label="Main">
       <div className="nav-container">
         <Link to="/" className="nav-logo">
-          {SITE.name}
+          <img
+            src="/logos/Big Teal Idaho Spina Bifida Logo.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <span>{SITE.name}</span>
         </Link>
 
         <div className="nav-links">

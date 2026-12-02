@@ -14,7 +14,14 @@ function Footer() {
       <div className="footer-container">
         <div className="footer-content">
           <div className="footer-brand">
-            <span className="footer-logo">{SITE.name}</span>
+            <div className="footer-brand-title">
+              <img
+                src="/logos/Big Yellow Idaho Spina Bifida Logo.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <span className="footer-logo">{SITE.name}</span>
+            </div>
             <p className="footer-tagline">{SITE.tagline}</p>
           </div>
 

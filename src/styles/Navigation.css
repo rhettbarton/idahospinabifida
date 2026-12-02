@@ -8,9 +8,11 @@
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .nav-logo {
+  display: flex; align-items: center; gap: 12px;
   font-family: var(--font-heading); font-size: 22px; font-weight: 600;
   color: var(--primary-color); text-decoration: none; transition: color 0.3s ease;
 }
+.nav-logo img { display: block; width: auto; height: 52px; }
 .nav-logo:hover { color: var(--accent-color); }
 .nav-links { display: flex; gap: 8px; align-items: center; }
 .nav-link {

@@ -1,0 +1,66 @@
+.photo-carousel { max-width: 760px; margin: 0 auto; }
+.photo-carousel-viewport {
+  position: relative; overflow: hidden; aspect-ratio: 4 / 3;
+  border-radius: 8px; background: var(--background-secondary);
+}
+.photo-carousel-image-button {
+  display: block; width: 100%; height: 100%; padding: 0;
+  border: 0; background: transparent; cursor: zoom-in;
+}
+.photo-carousel-image-button img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  animation: photo-carousel-fade 350ms ease-out;
+}
+.photo-carousel-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgba(31, 58, 77, 0.78);
+  color: white; font-size: 30px; line-height: 1; cursor: pointer;
+}
+.photo-carousel-arrow:hover { background: var(--primary-color); }
+.photo-carousel-arrow.previous { left: 16px; }
+.photo-carousel-arrow.next { right: 16px; }
+.photo-carousel-controls {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; margin-top: 12px;
+}
+.photo-carousel-toggle {
+  padding: 6px 12px; border: 1px solid var(--border-light); border-radius: 6px;
+  background: white; color: var(--primary-color); font: inherit; cursor: pointer;
+}
+.photo-carousel-indicators { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.photo-carousel-indicator {
+  width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%;
+  background: #cbd5e1; cursor: pointer;
+}
+.photo-carousel-indicator.active { background: var(--accent-color); transform: scale(1.2); }
+.photo-carousel-count { min-width: 44px; color: var(--text-secondary); font-size: 14px; text-align: right; }
+.photo-carousel :focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.88);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.lightbox-close, .lightbox-nav {
+  position: absolute; background: rgba(255, 255, 255, 0.12); color: white; border: 0;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 28px; line-height: 1; cursor: pointer;
+}
+.lightbox-close:hover, .lightbox-nav:hover { background: rgba(255, 255, 255, 0.25); }
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-nav.prev { left: 16px; }
+.lightbox-nav.next { right: 16px; }
+
+@keyframes photo-carousel-fade {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel-image-button img { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .photo-carousel-controls { gap: 8px; }
+  .photo-carousel-indicators { gap: 6px; }
+}

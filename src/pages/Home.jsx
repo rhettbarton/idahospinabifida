@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { SITE } from '../config'
 import photos from '../data/photos.json'
 import previewPhotos from '../data/photos.preview'
-import PhotoGrid from '../components/PhotoGrid'
+import PhotoCarousel from '../components/PhotoCarousel'
 import '../styles/Home.css'
 
 const usingPreviewPhotos = import.meta.env.DEV && photos.length === 0
@@ -34,7 +34,7 @@ function Home() {
         {usingPreviewPhotos && (
           <p className="photo-preview-note">Sample photo placeholders for local preview</p>
         )}
-        <PhotoGrid photos={recentPhotos} />
+        <PhotoCarousel photos={recentPhotos} />
       </section>
     </div>
   )
