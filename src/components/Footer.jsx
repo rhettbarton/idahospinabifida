@@ -16,6 +16,7 @@ function Footer() {
             <a href={`mailto:${SITE.email}`} className="contact-link">
               {SITE.email}
             </a>
+            <address className="contact-address">{SITE.mailingAddress}</address>
             {SITE.social.map(({ label, href }) => (
               <a
                 key={href}

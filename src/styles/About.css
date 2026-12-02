@@ -1,6 +1,7 @@
 .about-section { margin-top: 28px; }
 .about-section h2 { margin-top: 0; }
 .about-section > p { max-width: 760px; margin-bottom: 16px; }
+.mailing-address { font-style: normal; white-space: pre-line; }
 .director-list {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 20px; list-style: none;

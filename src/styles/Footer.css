@@ -6,4 +6,5 @@
 .contact-links { display: flex; flex-direction: column; gap: 8px; }
 .contact-link { color: #e5e7eb; text-decoration: none; }
 .contact-link:hover { color: white; text-decoration: underline; }
+.contact-address { color: #e5e7eb; font-style: normal; white-space: pre-line; }
 .footer-bottom { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; color: #cbd5e1; }

@@ -57,6 +57,7 @@ function About() {
         <p>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </p>
+        <address className="mailing-address">{SITE.mailingAddress}</address>
       </section>
     </div>
   )
