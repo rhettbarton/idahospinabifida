@@ -3,10 +3,4 @@
 .footer-content { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .footer-logo { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: white; }
 .footer-tagline { margin-top: 4px; color: #cbd5e1; max-width: 360px; }
-.contact-links { display: flex; flex-direction: column; gap: 8px; }
-.contact-link { display: flex; align-items: center; gap: 10px; color: #e5e7eb; text-decoration: none; }
-.contact-link:hover { color: white; text-decoration: underline; }
-.contact-icon { display: block; flex: 0 0 20px; width: 20px; height: 20px; }
-.contact-address-row { display: flex; align-items: flex-start; gap: 10px; color: #e5e7eb; }
-.contact-address { padding-top: 1px; color: inherit; font-style: normal; white-space: pre-line; }
 .footer-bottom { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; color: #cbd5e1; }

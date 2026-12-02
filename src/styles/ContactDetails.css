@@ -1,0 +1,17 @@
+.contact-details { display: flex; flex-direction: column; gap: 8px; }
+.contact-detail-link {
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+}
+.contact-detail-link:hover { text-decoration: underline; }
+.contact-detail-icon { display: block; flex: 0 0 20px; width: 20px; height: 20px; }
+.contact-detail-address-row {
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.contact-detail-address {
+  padding-top: 1px; font-style: normal; white-space: pre-line;
+}
+.footer-contact-details .contact-detail-link,
+.footer-contact-details .contact-detail-address-row { color: #e5e7eb; }
+.footer-contact-details .contact-detail-link:hover { color: white; }
+.about-contact-details .contact-detail-link { color: var(--accent-color); }
+.about-contact-details .contact-detail-address-row { color: var(--text-primary); }

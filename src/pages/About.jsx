@@ -1,5 +1,6 @@
 import React from 'react'
 import { SITE } from '../config'
+import ContactDetails from '../components/ContactDetails'
 import directors from '../data/directors.json'
 import previewDirectors from '../data/directors.preview'
 import '../styles/About.css'
@@ -60,10 +61,7 @@ function About() {
 
       <section className="about-section">
         <h2>Contact</h2>
-        <p>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </p>
-        <address className="mailing-address">{SITE.mailingAddress}</address>
+        <ContactDetails className="about-contact-details" />
       </section>
     </div>
   )
