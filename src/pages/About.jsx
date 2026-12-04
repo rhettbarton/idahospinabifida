@@ -25,6 +25,9 @@ function About() {
         <p>
           Idaho Spina Bifida is an independent organization focused on supporting
           and educating Idaho families and individuals affected by spina bifida.
+        
+          {SITE.name} is a charity organized for the purpose of supporting and educating families and 
+            individuals in Idaho who are affected by spina bifida.
         </p>
       </section>
 

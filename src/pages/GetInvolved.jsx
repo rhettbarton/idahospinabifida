@@ -4,6 +4,8 @@ import { PAGE_PHOTOS, SITE } from '../config'
 import PhotoPlaceholder from '../components/PhotoPlaceholder'
 import '../styles/Engagement.css'
 
+const facebookUrl = SITE.social.find(({ label }) => label === 'Facebook')?.href
+
 function GetInvolved() {
   return (
     <div className="page engagement-page">
@@ -12,8 +14,9 @@ function GetInvolved() {
           <p className="eyebrow">Join our community</p>
           <h1>Get Involved</h1>
           <p className="engagement-intro">
-            Help {SITE.name} build connection, share resources, and create
-            meaningful opportunities for people with spina bifida and their families.
+            There are many ways to get involved with {SITE.name}. 
+            We rely on volunteers and sponsors for continuous improvement and to meet the needs of our community. 
+            Whether you want to share your time, attend events, or become a sponsor, we welcome your support.
           </p>
         </header>
         <PhotoPlaceholder photo={PAGE_PHOTOS.getInvolved} />
@@ -24,9 +27,16 @@ function GetInvolved() {
           <section className="engagement-card">
             <h2>Volunteer</h2>
             <p>
-              Share your time and talents at community events, family activities,
-              fundraisers, and outreach efforts.
+              We have many opportunities for volunteering, including board positions, event help,
+              and project committees. We can match your
+              talents with our volunteer openings.
             </p>
+            <a
+              className="text-link"
+              href={`mailto:${SITE.email}?subject=Volunteer%20inquiry`}
+            >
+              Please contact us →
+            </a>
           </section>
 
           <section className="engagement-card">
@@ -44,29 +54,50 @@ function GetInvolved() {
               Follow and share our updates to help more families find information,
               support, and community.
             </p>
+            {facebookUrl && (
+              <a
+                className="text-link"
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Follow us on Facebook →
+              </a>
+            )}
+          </section>
+
+          <section className="engagement-card">
+            <h2>Donate</h2>
+            <p>
+              Your contribution helps us provide essential services and support to families in need.
+            </p>
+            <a
+              className="text-link"
+              href={SITE.donateUrl || `mailto:${SITE.email}?subject=Donation%20inquiry`}
+              target={SITE.donateUrl ? '_blank' : undefined}
+              rel={SITE.donateUrl ? 'noopener noreferrer' : undefined}
+            >
+              Donate here →
+            </a>
           </section>
         </div>
 
         <section className="sponsor-section">
           <h2>Become a Sponsor</h2>
           <p className="engagement-intro sponsor-intro">
-            Sponsorship helps {SITE.name} provide resources, host events, and
-            strengthen support for individuals and families across Idaho.
+            Our sponsors and donors fund the services Idaho Spina Bifida provides,
+            including:
           </p>
-          <div className="engagement-grid">
-            <section className="engagement-card">
-              <h3>Event Sponsor</h3>
-              <p>Support a program or community gathering with direct visibility for your organization.</p>
-            </section>
-            <section className="engagement-card">
-              <h3>Annual Partner</h3>
-              <p>Make a lasting impact throughout the year with support across programs and outreach.</p>
-            </section>
-            <section className="engagement-card">
-              <h3>In-Kind Support</h3>
-              <p>Contribute goods or services that help us serve families and deliver events.</p>
-            </section>
-          </div>
+          <ul className="sponsor-services">
+            <li>Reaching out to parents of newly diagnosed children</li>
+            <li>Providing new-family gift bags after a new birth or adoption</li>
+            <li>Bringing care packages to individuals and families in the hospital</li>
+            <li>Providing monthly snack and activity bags during extended clinic appointments</li>
+            <li>Hosting group events to foster our community of local support</li>
+            <li>Educating the public to promote awareness</li>
+          </ul>
+          <p className="engagement-intro sponsor-intro">We appreciate your consideration in becoming a sponsor!</p>
+          
         </section>
 
         <section className="engagement-cta">
