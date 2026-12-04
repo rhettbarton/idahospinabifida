@@ -23,19 +23,20 @@ function About() {
       <section className="about-section">
         <h2>Independent and Idaho-focused</h2>
         <p>
-          Idaho Spina Bifida is an independent organization focused on supporting
-          and educating Idaho families and individuals affected by spina bifida.
-        
-          {SITE.name} is a charity organized for the purpose of supporting and educating families and 
-            individuals in Idaho who are affected by spina bifida.
+          Idaho Spina Bifida, Inc. is an qualified 501(c)(3) charity organization, and contributions are deductible for income tax purposes to the extent allowed by law. All of the funds raised by Idaho Spina Bifida are used to support local families and individuals affected by spina bifida. We are not affiliated with any other national or international spina bifida organizations.
         </p>
       </section>
 
       <section className="about-section">
         <h2>Our story</h2>
         <p>
+          Idaho Spina Bifida, Inc. was founded in 2015 by a group of parents who wanted to create a supportive community for their children who have spina bifida.
+
+          <br />
+          <br />
+
           <a href={storyVideoUrl} target="_blank" rel="noopener noreferrer">
-            Watch the KTVB story about Idaho Spina Bifida
+            Watch the KTVB story about the creation of Idaho Spina Bifida
           </a>
         </p>
       </section>

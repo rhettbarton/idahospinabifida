@@ -17,6 +17,9 @@ function GetInvolved() {
             There are many ways to get involved with {SITE.name}. 
             We rely on volunteers and sponsors for continuous improvement and to meet the needs of our community. 
             Whether you want to share your time, attend events, or become a sponsor, we welcome your support.
+            <br />
+            <br />
+            Idaho Spina Bifida, Inc. is an qualified 501(c)(3) charity organization, and contributions are deductible for income tax purposes to the extent allowed by law. 
           </p>
         </header>
         <PhotoPlaceholder photo={PAGE_PHOTOS.getInvolved} />
