@@ -31,10 +31,8 @@ function About() {
         <h2>Our story</h2>
         <p>
           Idaho Spina Bifida, Inc. was founded in 2015 by a group of parents who wanted to create a supportive community for their children who have spina bifida.
-
-          <br />
-          <br />
-
+        </p>
+        <p>
           <a href={storyVideoUrl} target="_blank" rel="noopener noreferrer">
             Watch the KTVB story about the creation of Idaho Spina Bifida
           </a>

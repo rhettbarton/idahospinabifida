@@ -9,8 +9,8 @@
   text-transform: uppercase;
   margin-bottom: 8px;
 }
-.engagement-intro { color: var(--text-secondary); font-size: 20px; }
-.sponsor-intro { margin-bottom: 16px; font-size: 18px; }
+.engagement-intro { color: var(--text-secondary); font-size: 17px; }
+.sponsor-intro { margin-bottom: 16px; }
 
 .engagement-grid {
   display: grid;
@@ -56,7 +56,6 @@
 @media (max-width: 900px) {
   .engagement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .engagement-cta { align-items: flex-start; flex-direction: column; }
-  .engagement-intro { font-size: 18px; }
 }
 
 @media (max-width: 560px) {
