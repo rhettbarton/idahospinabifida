@@ -8,7 +8,7 @@ volunteers in Google Sheets / Calendar / Drive and synced at build time.
 ```
 ├── .github/workflows/nightly-rebuild.yml  # Cron -> Amplify webhook
 ├── apps-script/Code.gs                    # "Website > Update website now" Sheet menu
-├── scripts/sync-content.mjs               # Google -> src/data/*.json + public/photos/
+├── scripts/sync-content.mjs               # Google -> src/data/*.json + public/*/
 ├── public/logos/                          # favicon.svg, logos
 ├── src/
 │   ├── config.js                          # Org name, contact, time zone
@@ -53,6 +53,14 @@ Place sponsor logo images directly inside a `Sponsors` subfolder of the
 configured Drive photos folder. File descriptions are used for alt text;
 otherwise, the filename becomes the logo label. When no sponsors are synced,
 `npm run dev` uses sample sponsor logos.
+
+Place the Resources, Events, and Get Involved page photos in a `Page Photos`
+subfolder of the configured Drive photos folder. Add exactly one image for each
+page, named `resources`, `events`, or `get-involved` (the filename extension
+can be any supported image format). Drive descriptions are used for alt text;
+otherwise, the site uses a page-specific default. The folder is optional, but
+if it exists all three images are required. These images are synced separately
+and are not included in the homepage photo reel.
 
 The `Directors` tab uses one row per director, with the columns `name`,
 `description`, `photo`, `sort_order`, and `visible`. The `photo` value must be
