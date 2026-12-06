@@ -1,5 +1,5 @@
 import React from 'react'
-import { SITE } from '../config'
+import { SITE, USE_PREVIEW_CONTENT } from '../config'
 import ContactDetails from '../components/ContactDetails'
 import directors from '../data/directors.json'
 import previewDirectors from '../data/directors.preview'
@@ -7,7 +7,8 @@ import '../styles/About.css'
 
 const storyVideoUrl =
   'https://www.ktvb.com/video/news/local/outreach/sevens-hero/moms-start-spina-bifida-support-group/277-847105'
-const usingPreviewDirectors = import.meta.env.DEV && directors.length === 0
+const usingPreviewDirectors =
+  USE_PREVIEW_CONTENT || (import.meta.env.DEV && directors.length === 0)
 const displayedDirectors = usingPreviewDirectors ? previewDirectors : directors
 
 function About() {
@@ -42,7 +43,7 @@ function About() {
       <section className="about-section">
         <h2>Meet our directors</h2>
         {usingPreviewDirectors && (
-          <p className="director-preview-note">Sample profiles for local preview</p>
+          <p className="director-preview-note">Sample profiles for preview</p>
         )}
         {displayedDirectors.length > 0 ? (
           <ul className="director-list">

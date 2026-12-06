@@ -31,21 +31,23 @@ npm run dev
 
 To pull real content locally, export the four env vars below and run `npm run sync`.
 
+Local development uses sample content when the synced JSON data is empty. On
+Amplify's `stage` branch, the same examples are used if Google configuration is
+missing or content sync fails; other branches still fail the build.
+
 The `Resources` tab uses one row per resource, with the columns `section`,
 `description`, `link`, `sort_order`, and `visible`. The section name groups
 resources on the page; `sort_order` is optional, and `visible` can be set to
 `false`, `no`, or `0` to hide a row. The older `category` column is also
 accepted in place of `section`. When the synced resources file is empty,
-`npm run dev` displays sample data from `src/data/resources.preview.json`;
-that preview data is only used in development.
+`npm run dev` displays sample data from `src/data/resources.preview.json`.
 
 When the synced events file is empty, `npm run dev` displays sample events
-with dates relative to the current day. These preview events are only used in
-development.
+with dates relative to the current day.
 
 When synced director or photo data is empty, `npm run dev` shows sample
 director profiles and SVG photo placeholders across the home gallery and page
-photo slots. These preview assets are served only by the development server.
+photo slots.
 
 Place sponsor logo images directly inside a `Sponsors` subfolder of the
 configured Drive photos folder. File descriptions are used for alt text;
@@ -65,6 +67,9 @@ folder. Director portraits are synced separately from the homepage photo reel.
 | `DRIVE_FOLDER_ID` | Photos folder ID |
 
 Set the same four in Amplify (Hosting > Environment variables).
+
+On `stage`, a successful sync uses Google content; missing configuration or
+sync failure uses the bundled sample content and assets instead.
 
 ## Amplify checklist
 

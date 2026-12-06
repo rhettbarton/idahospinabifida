@@ -1,6 +1,7 @@
 // scripts/sync-content.mjs
 // Pulls content from Google Sheets, Calendar, and Drive at build time.
 // Writes JSON to src/data/ and optimized photos to public/photos/.
+// The Amplify stage branch falls back to sample content when sync is unavailable.
 //
 // Required env vars (set in Amplify console):
 //   GOOGLE_SERVICE_ACCOUNT_B64  base64 of the service account JSON key
@@ -15,30 +16,23 @@ import sharp from "sharp";
 import fs from "node:fs/promises";
 import path from "node:path";
 
+const googleConfig = {
+  GOOGLE_SERVICE_ACCOUNT_B64: process.env.GOOGLE_SERVICE_ACCOUNT_B64,
+  SHEET_ID: process.env.SHEET_ID,
+  CALENDAR_ID: process.env.CALENDAR_ID,
+  DRIVE_FOLDER_ID: process.env.DRIVE_FOLDER_ID,
+};
+const isStageBranch = process.env.AWS_BRANCH === "stage";
+const previewEnvPath = ".env.production.local";
+const missingConfig = Object.entries(googleConfig).find(([, value]) => !value)?.[0];
+
 const { GOOGLE_SERVICE_ACCOUNT_B64, SHEET_ID, CALENDAR_ID, DRIVE_FOLDER_ID } =
-  process.env;
-
-for (const [k, v] of Object.entries({
-  GOOGLE_SERVICE_ACCOUNT_B64,
-  SHEET_ID,
-  CALENDAR_ID,
-  DRIVE_FOLDER_ID,
-})) {
-  if (!v) throw new Error(`Missing env var: ${k}`);
-}
-
-const credentials = JSON.parse(
-  Buffer.from(GOOGLE_SERVICE_ACCOUNT_B64, "base64").toString("utf8")
-);
-
-const auth = new google.auth.GoogleAuth({
-  credentials,
-  scopes: [
-    "https://www.googleapis.com/auth/spreadsheets.readonly",
-    "https://www.googleapis.com/auth/calendar.readonly",
-    "https://www.googleapis.com/auth/drive.readonly",
-  ],
-});
+  googleConfig;
+const authScopes = [
+  "https://www.googleapis.com/auth/spreadsheets.readonly",
+  "https://www.googleapis.com/auth/calendar.readonly",
+  "https://www.googleapis.com/auth/drive.readonly",
+];
 
 const DATA_DIR = "src/data";
 const PHOTO_DIR = "public/photos";
@@ -49,6 +43,15 @@ const PHOTO_WIDTH = 1600; // px, max width of full image
 const THUMB_WIDTH = 480;
 const DIRECTOR_PHOTO_WIDTH = 800;
 const SPONSOR_LOGO_WIDTH = 600;
+let auth;
+
+if (missingConfig && !isStageBranch) {
+  throw new Error(`Missing env var: ${missingConfig}`);
+}
+
+if (isStageBranch) {
+  await fs.writeFile(previewEnvPath, "VITE_USE_PREVIEW_CONTENT=true\n");
+}
 
 async function syncResources() {
   const sheets = google.sheets({ version: "v4", auth });
@@ -335,12 +338,32 @@ async function syncPhotos(excludedImageIds) {
 
 await fs.mkdir(DATA_DIR, { recursive: true });
 
-// Any failure throws -> non-zero exit -> Amplify fails the build
-// and keeps serving the last good deployment.
-await syncResources();
-await syncEvents();
-const directorImageIds = await syncDirectors();
-const sponsorImageIds = await syncSponsors();
-const excludedImageIds = new Set([...directorImageIds, ...sponsorImageIds]);
-await syncPhotos(excludedImageIds);
-console.log("Content sync complete.");
+if (missingConfig) {
+  console.warn(
+    `Google content sync skipped: missing ${missingConfig}. Using sample content on the stage branch.`
+  );
+} else {
+  try {
+    const credentials = JSON.parse(
+      Buffer.from(GOOGLE_SERVICE_ACCOUNT_B64, "base64").toString("utf8")
+    );
+    auth = new google.auth.GoogleAuth({ credentials, scopes: authScopes });
+
+    await syncResources();
+    await syncEvents();
+    const directorImageIds = await syncDirectors();
+    const sponsorImageIds = await syncSponsors();
+    const excludedImageIds = new Set([...directorImageIds, ...sponsorImageIds]);
+    await syncPhotos(excludedImageIds);
+
+    if (isStageBranch) {
+      await fs.writeFile(previewEnvPath, "VITE_USE_PREVIEW_CONTENT=false\n");
+    }
+    console.log("Content sync complete.");
+  } catch (error) {
+    if (!isStageBranch) throw error;
+    console.warn(
+      `Google content sync failed on the stage branch: ${error.message}. Using sample content.`
+    );
+  }
+}
