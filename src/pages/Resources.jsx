@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react'
-import { PAGE_PHOTOS } from '../config'
+import { PAGE_PHOTOS, USE_PREVIEW_CONTENT } from '../config'
 import resources from '../data/resources.json'
 import previewResources from '../data/resources.preview.json'
 import PhotoPlaceholder from '../components/PhotoPlaceholder'
 import '../styles/Resources.css'
 
-const usingPreviewResources = import.meta.env.DEV && resources.length === 0
+const usingPreviewResources =
+  USE_PREVIEW_CONTENT || (import.meta.env.DEV && resources.length === 0)
 const pageResources = usingPreviewResources ? previewResources : resources
 
 function Resources() {
@@ -24,7 +25,7 @@ function Resources() {
         <div>
           <h1>Resources</h1>
           {usingPreviewResources && (
-            <p className="resource-preview-note">Sample content for local preview</p>
+            <p className="resource-preview-note">Sample content for preview</p>
           )}
           <p className="resources-intro">
             Browse information and support for individuals and families, organized by topic.

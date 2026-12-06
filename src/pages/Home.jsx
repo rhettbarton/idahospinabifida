@@ -1,12 +1,13 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { SITE } from '../config'
+import { SITE, USE_PREVIEW_CONTENT } from '../config'
 import photos from '../data/photos.json'
 import previewPhotos from '../data/photos.preview'
 import PhotoCarousel from '../components/PhotoCarousel'
 import '../styles/Home.css'
 
-const usingPreviewPhotos = import.meta.env.DEV && photos.length === 0
+const usingPreviewPhotos =
+  USE_PREVIEW_CONTENT || (import.meta.env.DEV && photos.length === 0)
 const sitePhotos = usingPreviewPhotos ? previewPhotos : photos
 
 function Home() {
@@ -32,7 +33,7 @@ function Home() {
 
       <section className="home-section">
         {usingPreviewPhotos && (
-          <p className="photo-preview-note">Sample photo placeholders for local preview</p>
+          <p className="photo-preview-note">Sample photo placeholders for preview</p>
         )}
         <PhotoCarousel photos={recentPhotos} />
       </section>

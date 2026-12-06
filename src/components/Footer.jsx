@@ -1,11 +1,12 @@
 import React from 'react'
-import { SITE } from '../config'
+import { SITE, USE_PREVIEW_CONTENT } from '../config'
 import ContactDetails from './ContactDetails'
 import sponsors from '../data/sponsors.json'
 import previewSponsors from '../data/sponsors.preview'
 import '../styles/Footer.css'
 
-const usingPreviewSponsors = import.meta.env.DEV && sponsors.length === 0
+const usingPreviewSponsors =
+  USE_PREVIEW_CONTENT || (import.meta.env.DEV && sponsors.length === 0)
 const displayedSponsors = usingPreviewSponsors ? previewSponsors : sponsors
 
 function Footer() {
@@ -32,7 +33,7 @@ function Footer() {
           <section className="footer-sponsors" aria-labelledby="footer-sponsors-heading">
             <h2 id="footer-sponsors-heading">Thanks to our sponsors</h2>
             {usingPreviewSponsors && (
-              <p className="footer-sponsor-preview-note">Sample logos for local preview</p>
+              <p className="footer-sponsor-preview-note">Sample logos for preview</p>
             )}
             <ul className="footer-sponsor-list">
               {displayedSponsors.map((sponsor) => (

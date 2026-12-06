@@ -1,6 +1,11 @@
 // The one place for organization details. Edit here, not in components.
-const devPhoto = (filename) =>
-  import.meta.env.DEV ? `/src/dev-preview/${filename}.svg` : ''
+import communityPreview from './dev-preview/community.svg'
+import eventPreview from './dev-preview/event.svg'
+import learningPreview from './dev-preview/learning.svg'
+import volunteersPreview from './dev-preview/volunteers.svg'
+
+export const USE_PREVIEW_CONTENT = import.meta.env.VITE_USE_PREVIEW_CONTENT === 'true'
+const showPreviewPhotos = import.meta.env.DEV || USE_PREVIEW_CONTENT
 
 export const SITE = {
   name: 'Idaho Spina Bifida',
@@ -17,19 +22,19 @@ export const SITE = {
 
 export const PAGE_PHOTOS = {
   about: {
-    src: devPhoto('community'),
+    src: showPreviewPhotos ? communityPreview : '',
     alt: 'People and families in the Idaho Spina Bifida community',
   },
   events: {
-    src: devPhoto('event'),
+    src: showPreviewPhotos ? eventPreview : '',
     alt: 'An Idaho Spina Bifida community event',
   },
   getInvolved: {
-    src: devPhoto('volunteers'),
+    src: showPreviewPhotos ? volunteersPreview : '',
     alt: 'Volunteers supporting Idaho Spina Bifida',
   },
   resources: {
-    src: devPhoto('learning'),
+    src: showPreviewPhotos ? learningPreview : '',
     alt: 'Resources for the Idaho Spina Bifida community',
   },
 }

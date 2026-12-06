@@ -1,4 +1,4 @@
-const previewPhoto = '/src/dev-preview/portrait.svg'
+import previewPhoto from '../dev-preview/portrait.svg'
 
 export default [
   {

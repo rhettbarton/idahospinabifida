@@ -1,5 +1,5 @@
 import React from 'react'
-import { PAGE_PHOTOS } from '../config'
+import { PAGE_PHOTOS, USE_PREVIEW_CONTENT } from '../config'
 import events from '../data/events.json'
 import previewEvents from '../data/events.preview'
 import EventList from '../components/EventList'
@@ -7,7 +7,8 @@ import PhotoPlaceholder from '../components/PhotoPlaceholder'
 import { upcoming } from '../utils/events'
 import '../styles/Events.css'
 
-const usingPreviewEvents = import.meta.env.DEV && events.length === 0
+const usingPreviewEvents =
+  USE_PREVIEW_CONTENT || (import.meta.env.DEV && events.length === 0)
 const visibleEvents = upcoming(usingPreviewEvents ? previewEvents : events)
 
 function Events() {
@@ -23,7 +24,7 @@ function Events() {
             relationships and a stronger support network. We hope you can join us.
           </p>
           {usingPreviewEvents && (
-            <p className="event-preview-note">Sample events for local preview</p>
+            <p className="event-preview-note">Sample events for preview</p>
           )}
         </div>
         <PhotoPlaceholder photo={PAGE_PHOTOS.events} />
