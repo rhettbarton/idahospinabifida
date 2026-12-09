@@ -24,7 +24,7 @@ function About() {
       <section className="about-section">
         <h2>Independent and Idaho-focused</h2>
         <p>
-          Idaho Spina Bifida, Inc. is an qualified 501(c)(3) charity organization, and contributions are deductible for income tax purposes to the extent allowed by law. All of the funds raised by Idaho Spina Bifida are used to support local families and individuals affected by spina bifida. We are not affiliated with any other national or international spina bifida organizations.
+          Idaho Spina Bifida, Inc. is a qualified 501(c)(3) charity organization, and contributions are deductible for income tax purposes to the extent allowed by law. All of the funds raised by Idaho Spina Bifida are used to support local families and individuals affected by spina bifida. We are not affiliated with any other national or international spina bifida organizations.
         </p>
       </section>
 
