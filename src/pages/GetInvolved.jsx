@@ -19,7 +19,7 @@ function GetInvolved() {
             Whether you want to share your time, attend events, or become a sponsor, we welcome your support.
             <br />
             <br />
-            Idaho Spina Bifida, Inc. is an qualified 501(c)(3) charity organization, and contributions are deductible for income tax purposes to the extent allowed by law. 
+            Idaho Spina Bifida, Inc. is a qualified 501(c)(3) charity organization, and contributions are deductible for income tax purposes to the extent allowed by law.
           </p>
         </header>
         <PhotoPlaceholder photo={PAGE_PHOTOS.getInvolved} />
