@@ -252,7 +252,6 @@ Target: /index.html
 Use this as a recurring release checklist:
 
 - [ ] Verify organization copy and contact details in `src/config.js`.
-- [ ] Replace example.org links in `src/data/resources.preview.json` only if those links are intended for preview use.
 - [ ] Add/remove the Resources, Events, and Get Involved page photos as needed.
 - [ ] Confirm Directors sheet entries and exact Drive filenames.
 - [ ] Confirm visible resources and calendar events.
@@ -273,7 +272,6 @@ Use this as a recurring release checklist:
 
 These items are identified in the repository and remain for a maintainer:
 
-- Preview resources use `example.org` URLs.
 - The repository has no automated test suite.
 - The PWA manifest is not linked from `index.html`, and its icon paths currently
   omit the `/logos/` public-directory prefix.
