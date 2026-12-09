@@ -6,7 +6,7 @@ volunteers in Google Sheets / Calendar / Drive and synced at build time.
 ## Structure
 
 ```
-├── .github/workflows/nightly-rebuild.yml  # Cron -> Amplify webhook
+├── .github/workflows/weekly-rebuild.yml   # Monday cron -> Amplify webhook
 ├── apps-script/Code.gs                    # "Website > Update website now" Sheet menu
 ├── scripts/sync-content.mjs               # Google -> src/data/*.json + public/*/
 ├── public/logos/                          # favicon.svg, logos
@@ -82,7 +82,7 @@ sync failure uses the bundled sample content and assets instead.
 ## Amplify checklist
 
 1. Environment variables above.
-2. Incoming webhook (Build settings): save the URL as the `AMPLIFY_WEBHOOK_URL` GitHub secret (nightly rebuild) and in the Sheet's Apps Script properties under the same name (the **Website > Update website now** button).
+2. Incoming webhook (Build settings): save the URL as the `AMPLIFY_WEBHOOK_URL` GitHub secret (weekly Monday rebuild) and in the Sheet's Apps Script properties under the same name (the **Website > Update website now** button).
 3. Rewrites and redirects: add the SPA rule below. The console default omits `webp`, so photos would return index.html.
 4. Notifications: enable email on build failure.
 
