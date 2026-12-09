@@ -1,7 +1,7 @@
-name: Nightly rebuild
+name: Weekly rebuild
 on:
   schedule:
-    - cron: "0 11 * * *"   # 11:00 UTC daily
+    - cron: "0 11 * * 1"   # 11:00 UTC Monday (early Monday morning in Idaho)
   workflow_dispatch:
 jobs:
   trigger:

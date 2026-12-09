@@ -3,9 +3,16 @@ import communityPreview from './dev-preview/community.svg'
 import eventPreview from './dev-preview/event.svg'
 import learningPreview from './dev-preview/learning.svg'
 import volunteersPreview from './dev-preview/volunteers.svg'
+import syncedPagePhotos from './data/page-photos.json'
 
 export const USE_PREVIEW_CONTENT = import.meta.env.VITE_USE_PREVIEW_CONTENT === 'true'
 const showPreviewPhotos = import.meta.env.DEV || USE_PREVIEW_CONTENT
+const pagePhoto = (key, preview, alt) => ({
+  src: USE_PREVIEW_CONTENT
+    ? preview
+    : syncedPagePhotos[key]?.src || (import.meta.env.DEV ? preview : ''),
+  alt: USE_PREVIEW_CONTENT ? alt : syncedPagePhotos[key]?.alt || alt,
+})
 
 export const SITE = {
   name: 'Idaho Spina Bifida',
@@ -25,16 +32,19 @@ export const PAGE_PHOTOS = {
     src: showPreviewPhotos ? communityPreview : '',
     alt: 'People and families in the Idaho Spina Bifida community',
   },
-  events: {
-    src: showPreviewPhotos ? eventPreview : '',
-    alt: 'An Idaho Spina Bifida community event',
-  },
-  getInvolved: {
-    src: showPreviewPhotos ? volunteersPreview : '',
-    alt: 'Volunteers supporting Idaho Spina Bifida',
-  },
-  resources: {
-    src: showPreviewPhotos ? learningPreview : '',
-    alt: 'Resources for the Idaho Spina Bifida community',
-  },
+  events: pagePhoto(
+    'events',
+    eventPreview,
+    'An Idaho Spina Bifida community event',
+  ),
+  getInvolved: pagePhoto(
+    'getInvolved',
+    volunteersPreview,
+    'Volunteers supporting Idaho Spina Bifida',
+  ),
+  resources: pagePhoto(
+    'resources',
+    learningPreview,
+    'Resources for the Idaho Spina Bifida community',
+  ),
 }

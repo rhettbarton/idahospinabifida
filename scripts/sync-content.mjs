@@ -1,6 +1,6 @@
 // scripts/sync-content.mjs
 // Pulls content from Google Sheets, Calendar, and Drive at build time.
-// Writes JSON to src/data/ and optimized photos to public/photos/.
+// Writes JSON to src/data/ and optimized photos to public/.
 // The Amplify stage branch falls back to sample content when sync is unavailable.
 //
 // Required env vars (set in Amplify console):
@@ -38,11 +38,27 @@ const DATA_DIR = "src/data";
 const PHOTO_DIR = "public/photos";
 const DIRECTOR_DIR = "public/directors";
 const SPONSOR_DIR = "public/sponsors";
+const PAGE_PHOTO_DIR = "public/page-photos";
 const MAX_PHOTOS = 24; // most recent N photos
 const PHOTO_WIDTH = 1600; // px, max width of full image
 const THUMB_WIDTH = 480;
 const DIRECTOR_PHOTO_WIDTH = 800;
 const SPONSOR_LOGO_WIDTH = 600;
+const PAGE_PHOTO_WIDTH = 1600;
+const PAGE_PHOTO_FILES = {
+  resources: {
+    name: "resources",
+    alt: "Resources for the Idaho Spina Bifida community",
+  },
+  events: {
+    name: "events",
+    alt: "An Idaho Spina Bifida community event",
+  },
+  getInvolved: {
+    name: "get-involved",
+    alt: "Volunteers supporting Idaho Spina Bifida",
+  },
+};
 let auth;
 
 if (missingConfig && !isStageBranch) {
@@ -264,6 +280,83 @@ async function syncSponsors() {
   return sponsorImageIds;
 }
 
+async function syncPagePhotos() {
+  const drive = google.drive({ version: "v3", auth });
+  const folders = await drive.files.list({
+    q: `'${DRIVE_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
+    fields: "files(id,name)",
+    pageSize: 100,
+  });
+  const pagePhotosFolder = (folders.data.files ?? []).find(
+    (folder) => folder.name.trim().toLowerCase() === "page photos"
+  );
+
+  const pagePhotos = {};
+  const pagePhotoIds = new Set();
+  if (!pagePhotosFolder) {
+    await fs.rm(PAGE_PHOTO_DIR, { recursive: true, force: true });
+    await fs.writeFile(
+      path.join(DATA_DIR, "page-photos.json"),
+      JSON.stringify(pagePhotos, null, 2)
+    );
+    console.log("page photos: 0 (Page Photos folder not found)");
+    return pagePhotoIds;
+  }
+
+  const files = [];
+  let pageToken;
+  do {
+    const page = await drive.files.list({
+      q: `'${pagePhotosFolder.id}' in parents and mimeType contains 'image/' and trashed=false`,
+      fields: "nextPageToken,files(id,name,description)",
+      pageSize: 1000,
+      pageToken,
+    });
+    files.push(...(page.data.files ?? []));
+    pageToken = page.data.nextPageToken;
+  } while (pageToken);
+
+  const matchedFiles = Object.entries(PAGE_PHOTO_FILES).map(([key, config]) => {
+    const matches = files.filter(
+      (file) => path.parse(file.name).name.toLowerCase() === config.name
+    );
+    if (matches.length !== 1) {
+      throw new Error(
+        `Expected exactly one image named "${config.name}" in the Page Photos folder; found ${matches.length}.`
+      );
+    }
+    return { key, config, file: matches[0] };
+  });
+
+  await fs.rm(PAGE_PHOTO_DIR, { recursive: true, force: true });
+  await fs.mkdir(PAGE_PHOTO_DIR, { recursive: true });
+
+  for (const { key, config, file } of matchedFiles) {
+    const res = await drive.files.get(
+      { fileId: file.id, alt: "media" },
+      { responseType: "arraybuffer" }
+    );
+    await sharp(Buffer.from(res.data))
+      .rotate()
+      .resize({ width: PAGE_PHOTO_WIDTH, withoutEnlargement: true })
+      .webp({ quality: 78 })
+      .toFile(path.join(PAGE_PHOTO_DIR, `${file.id}.webp`));
+
+    pagePhotos[key] = {
+      src: `/page-photos/${file.id}.webp`,
+      alt: file.description?.trim() || config.alt,
+    };
+    pagePhotoIds.add(file.id);
+  }
+
+  await fs.writeFile(
+    path.join(DATA_DIR, "page-photos.json"),
+    JSON.stringify(pagePhotos, null, 2)
+  );
+  console.log(`page photos: ${matchedFiles.length}`);
+  return pagePhotoIds;
+}
+
 async function syncPhotos(excludedImageIds) {
   const drive = google.drive({ version: "v3", auth });
 
@@ -353,7 +446,12 @@ if (missingConfig) {
     await syncEvents();
     const directorImageIds = await syncDirectors();
     const sponsorImageIds = await syncSponsors();
-    const excludedImageIds = new Set([...directorImageIds, ...sponsorImageIds]);
+    const pagePhotoIds = await syncPagePhotos();
+    const excludedImageIds = new Set([
+      ...directorImageIds,
+      ...sponsorImageIds,
+      ...pagePhotoIds,
+    ]);
     await syncPhotos(excludedImageIds);
 
     if (isStageBranch) {

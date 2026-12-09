@@ -26,7 +26,7 @@ export function formatWhen(event) {
   return `${date} · ${time}`
 }
 
-// Drops events that ended since the last build (builds run nightly or on demand).
+// Drops events that ended since the last build (builds run weekly or on demand).
 // For all-day events, Google's end date is exclusive, so this is correct.
 export function upcoming(events) {
   const now = Date.now()
