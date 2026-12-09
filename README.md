@@ -252,7 +252,6 @@ Target: /index.html
 Use this as a recurring release checklist:
 
 - [ ] Verify organization copy and contact details in `src/config.js`.
-- [ ] Replace the placeholder HTML meta description in `index.html`.
 - [ ] Fix the grammar from "an qualified" to "a qualified" on About and Get Involved.
 - [ ] Replace example.org links in `src/data/resources.preview.json` only if those links are intended for preview use.
 - [ ] Add/remove the Resources, Events, and Get Involved page photos as needed.
@@ -275,7 +274,6 @@ Use this as a recurring release checklist:
 
 These items are identified in the repository and remain for a maintainer:
 
-- `index.html` contains a literal placeholder meta description.
 - About and Get Involved contain “an qualified” grammar.
 - Preview resources use `example.org` URLs.
 - The repository has no automated test suite.
